@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Apartment Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+</head>
+<body>
+  <div id="emergencyPanel" class="emergency-banner hidden"></div>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <h2>Admin Panel</h2>
+        <p id="adminName" class="user-name"></p>
+      </div>
+      <nav class="stack mt-16">
+        <button class="nav-btn active" data-target="adminHome">🏠 Dashboard</button>
+        <button class="nav-btn" data-target="complaintsSection">📌 Complaints</button>
+        <button class="nav-btn" data-target="votingSection">🗳️ Voting</button>
+        <button class="nav-btn" data-target="notificationsSection">📣 Notifications</button>
+      </nav>
+      <div class="stack mt-16">
+        <label class="theme-switch">
+          <input id="themeToggle" type="checkbox" />
+          <span>Dark Mode</span>
+        </label>
+        <button id="logoutBtn" class="btn secondary">Logout</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="row gap-12">
+          <button id="sidebarToggle" class="icon-btn" aria-label="Toggle sidebar">☰</button>
+          <div>
+            <h3 class="page-title">Admin Dashboard</h3>
+            <p class="muted small">Complaints • Voting • Announcements</p>
+          </div>
+        </div>
+        <div class="profile-pill">
+          <span class="avatar">🛡️</span>
+          <div class="stack tight">
+            <strong id="topbarAdminName">Admin</strong>
+            <span class="muted small">System access</span>
+          </div>
+        </div>
+      </header>
+
+      <section id="adminHome" class="content-section active">
+        <h3>Overview</h3>
+        <div class="kpi-grid">
+          <div class="kpi card">
+            <div class="kpi-icon">📌</div>
+            <div>
+              <p class="muted small">Total Complaints</p>
+              <h2 id="kpiTotalComplaints">0</h2>
+            </div>
+          </div>
+          <div class="kpi card">
+            <div class="kpi-icon">🔥</div>
+            <div>
+              <p class="muted small">High Priority</p>
+              <h2 id="kpiHighPriority">0</h2>
+            </div>
+          </div>
+          <div class="kpi card">
+            <div class="kpi-icon">🗳️</div>
+            <div>
+              <p class="muted small">Voting</p>
+              <h2 id="kpiAdminVoting">—</h2>
+            </div>
+          </div>
+          <div class="kpi card">
+            <div class="kpi-icon">🧾</div>
+            <div>
+              <p class="muted small">Total Votes</p>
+              <h2 id="kpiTotalVotes">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid two-col mt-16">
+          <div class="card">
+            <div class="row space-between">
+              <h4>Quick Actions</h4>
+              <span class="badge status-in-progress">Admin</span>
+            </div>
+            <div class="row gap-12 mt-16 wrap">
+              <button class="btn primary nav-shortcut" data-target="complaintsSection">Review Complaints</button>
+              <button class="btn secondary nav-shortcut" data-target="votingSection">Manage Voting</button>
+              <button class="btn secondary nav-shortcut" data-target="notificationsSection">Post Announcement</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="row space-between">
+              <h4>Emergency Status</h4>
+              <span class="badge status-pending">Monitor</span>
+            </div>
+            <p class="muted mt-8">If residents raise an emergency alert, it will appear at the top of this page.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="complaintsSection" class="content-section">
+        <h3>All Complaints</h3>
+        <div id="allComplaints" class="grid two-col"></div>
+      </section>
+
+      <section id="notificationsSection" class="content-section">
+        <h3>Manage Notifications</h3>
+        <div class="card mb-16">
+          <form id="notificationForm" class="stack">
+            <label>Announcement Title</label>
+            <input id="notificationTitle" type="text" placeholder="Title" required />
+            <label>Announcement Message</label>
+            <textarea id="notificationText" rows="3" placeholder="Message" required></textarea>
+            <button class="btn primary" type="submit">Add Announcement</button>
+            <p id="notificationMessage" class="message"></p>
+          </form>
+        </div>
+        <div id="adminNotificationsList" class="stack"></div>
+      </section>
+
+      <section id="votingSection" class="content-section">
+        <h3>Voting Management</h3>
+        <div class="card">
+          <form id="votingForm" class="stack">
+            <label>Voting Title</label>
+            <input id="voteTitle" type="text" placeholder="Example: Elect Committee Head" required />
+            <label>Candidate Names (comma separated)</label>
+            <input id="candidateNames" type="text" placeholder="Name 1, Name 2, Name 3" required />
+            <button class="btn primary" type="submit">Create / Update Voting</button>
+            <p id="votingMessage" class="message"></p>
+          </form>
+          <div class="row gap-12 mt-16">
+            <button id="toggleVotingBtn" class="btn secondary">Toggle Active/Inactive</button>
+            <button id="resetVotesBtn" class="btn danger">Reset Votes</button>
+            <span id="votingStatus" class="badge status-pending">Inactive</span>
+          </div>
+          <h4 class="mt-16">Candidates</h4>
+          <ul id="candidateList" class="stack"></ul>
+          <h4 class="mt-16">Live Results</h4>
+          <div id="adminVoteResults" class="stack"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>

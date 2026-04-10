@@ -1,0 +1,14 @@
+[
+  {
+    "id": "n-1",
+    "title": "Water Tank Cleaning",
+    "message": "Water supply may be interrupted from 10 AM to 12 PM on Sunday.",
+    "createdAt": "2026-04-02T07:30:00.000Z"
+  },
+  {
+    "id": "n-2",
+    "title": "Community Meeting",
+    "message": "Monthly resident meeting is scheduled in clubhouse at 6 PM Friday.",
+    "createdAt": "2026-04-05T13:00:00.000Z"
+  }
+]

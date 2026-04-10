@@ -1,0 +1,10 @@
+{
+  "active": true,
+  "title": "Select New Maintenance Committee Lead",
+  "candidates": [
+    { "id": "cand-1", "name": "Arun Patel" },
+    { "id": "cand-2", "name": "Neha Verma" },
+    { "id": "cand-3", "name": "Sameer Khan" }
+  ],
+  "votes": []
+}

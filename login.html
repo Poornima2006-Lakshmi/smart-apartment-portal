@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Apartment Management System</title>
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <h2>Welcome Back</h2>
+      <p class="muted">Sign in to access your apartment dashboard and stay updated with community activity.</p>
+      <div class="stack mt-16">
+        <div class="card">
+          <h4>Real-time Updates</h4>
+          <p class="muted mt-8">Instant announcements and emergency alerts for all residents.</p>
+        </div>
+        <div class="card">
+          <h4>Secure Access</h4>
+          <p class="muted mt-8">Role-based dashboards for admins and families.</p>
+        </div>
+      </div>
+    </section>
+    <section class="auth-card">
+      <h2>Login</h2>
+      <p class="muted">Use your apartment credentials to continue.</p>
+      <form id="loginForm" class="stack mt-16">
+        <label>Email</label>
+        <input id="loginEmail" type="email" placeholder="you@example.com" required />
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter password" required />
+        <button class="btn primary" type="submit">Login</button>
+        <p id="loginMessage" class="message"></p>
+      </form>
+      <p class="mt-16">New resident? <a href="./signup.html">Create account</a></p>
+      <p><a href="./index.html">Back to Home</a></p>
+    </section>
+  </main>
+  <script type="module" src="./js/auth.js"></script>
+</body>
+</html>

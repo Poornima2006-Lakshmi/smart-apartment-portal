@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Dashboard - Apartment Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+</head>
+<body>
+  <div id="emergencyBanner" class="emergency-banner hidden"></div>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <h2>AMS</h2>
+        <p id="welcomeName" class="user-name"></p>
+        <p id="userMeta" class="muted small"></p>
+      </div>
+      <nav class="stack mt-16">
+        <button class="nav-btn active" data-target="dashboardHome">🏠 Dashboard</button>
+        <button class="nav-btn" data-target="raiseComplaint">📝 Raise Complaint</button>
+        <button class="nav-btn" data-target="myComplaints">📌 Complaints</button>
+        <button class="nav-btn" data-target="voting">🗳️ Voting</button>
+        <button class="nav-btn" data-target="notifications">📣 Notifications</button>
+      </nav>
+      <div class="stack mt-16">
+        <label class="theme-switch">
+          <input id="themeToggle" type="checkbox" />
+          <span>Dark Mode</span>
+        </label>
+        <button id="emergencyBtn" class="btn danger">Emergency Alert</button>
+        <button id="logoutBtn" class="btn secondary">Logout</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="row gap-12">
+          <button id="sidebarToggle" class="icon-btn" aria-label="Toggle sidebar">☰</button>
+          <div>
+            <h3 class="page-title">Family Dashboard</h3>
+            <p class="muted small">Apartment Management System</p>
+          </div>
+        </div>
+        <div class="profile-pill">
+          <span class="avatar">👤</span>
+          <div class="stack tight">
+            <strong id="topbarName">Resident</strong>
+            <span id="topbarMeta" class="muted small">—</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="scroll-banner"><span id="scrollBannerText"></span></div>
+
+      <section id="dashboardHome" class="content-section active">
+        <h3>Overview</h3>
+        <div class="kpi-grid">
+          <div class="kpi card">
+            <div class="kpi-icon">📌</div>
+            <div>
+              <p class="muted small">Total Complaints</p>
+              <h2 id="kpiMyComplaints">0</h2>
+            </div>
+          </div>
+          <div class="kpi card">
+            <div class="kpi-icon">🗳️</div>
+            <div>
+              <p class="muted small">Voting Status</p>
+              <h2 id="kpiVotingStatus">—</h2>
+            </div>
+          </div>
+          <div class="kpi card">
+            <div class="kpi-icon">📣</div>
+            <div>
+              <p class="muted small">Notifications</p>
+              <h2 id="kpiNotifications">0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid two-col mt-16">
+          <div class="card">
+            <div class="row space-between">
+              <h4>Quick Actions</h4>
+              <span class="badge status-in-progress">Tips</span>
+            </div>
+            <div class="row gap-12 mt-16 wrap">
+              <button class="btn primary nav-shortcut" data-target="raiseComplaint">Raise a Complaint</button>
+              <button class="btn secondary nav-shortcut" data-target="myComplaints">Track Complaints</button>
+              <button class="btn secondary nav-shortcut" data-target="voting">Open Voting</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="row space-between">
+              <h4>Latest Announcement</h4>
+              <span class="badge status-resolved">Live</span>
+            </div>
+            <p id="latestAnnouncement" class="mt-8 muted">—</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="raiseComplaint" class="content-section">
+        <h3>Raise Complaint</h3>
+        <div class="card">
+          <form id="complaintForm" class="stack">
+            <label>Title</label>
+            <input id="complaintTitle" type="text" placeholder="Complaint title" required />
+            <label>Description</label>
+            <textarea id="complaintDescription" rows="4" placeholder="Describe your issue" required></textarea>
+            <label>Priority</label>
+            <select id="complaintPriority" required>
+              <option value="">Select Priority</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+            <button class="btn primary" type="submit">Submit Complaint</button>
+            <p id="complaintMessage" class="message"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="myComplaints" class="content-section">
+        <h3>My Complaint Status</h3>
+        <div id="myComplaintsList" class="grid two-col"></div>
+      </section>
+
+      <section id="notifications" class="content-section">
+        <h3>Notifications & Events</h3>
+        <div id="notificationsList" class="grid two-col"></div>
+      </section>
+
+      <section id="voting" class="content-section">
+        <h3>Community Voting</h3>
+        <div class="card">
+          <div id="votingArea"></div>
+          <hr class="mt-16 mb-16" />
+          <h4>Live Results</h4>
+          <div id="voteResults" class="stack"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/user.js"></script>
+</body>
+</html>

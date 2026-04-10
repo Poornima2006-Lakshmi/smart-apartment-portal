@@ -1,0 +1,26 @@
+[
+  {
+    "id": "u-admin-1",
+    "name": "Apartment Admin",
+    "email": "admin@residency.com",
+    "password": "admin123",
+    "role": "admin",
+    "flatNo": "Office"
+  },
+  {
+    "id": "u-family-1",
+    "name": "Rahul Sharma",
+    "email": "rahul@residency.com",
+    "password": "user123",
+    "role": "family",
+    "flatNo": "A-101"
+  },
+  {
+    "id": "u-family-2",
+    "name": "Priya Nair",
+    "email": "priya@residency.com",
+    "password": "user123",
+    "role": "family",
+    "flatNo": "B-204"
+  }
+]

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signup - Apartment Management System</title>
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-wrapper">
+    <section class="auth-card">
+      <h2>Create Resident Account</h2>
+      <p class="muted">Join your building workspace to submit requests, receive notices, and vote in community polls.</p>
+      <div class="stack mt-16">
+        <div class="card">
+          <h4>Easy Complaint Tracking</h4>
+          <p class="muted mt-8">Raise issues and monitor each complaint status end-to-end.</p>
+        </div>
+        <div class="card">
+          <h4>Community Participation</h4>
+          <p class="muted mt-8">Take part in voting sessions and stay connected with management updates.</p>
+        </div>
+      </div>
+    </section>
+    <section class="auth-card">
+      <h2>Signup</h2>
+      <p class="muted">Register as a family/resident user.</p>
+      <form id="signupForm" class="stack mt-16">
+        <label>Name</label>
+        <input id="signupName" type="text" placeholder="Full name" required />
+        <label>Email</label>
+        <input id="signupEmail" type="email" placeholder="you@example.com" required />
+        <label>Flat Number</label>
+        <input id="signupFlat" type="text" placeholder="A-101" required />
+        <label>Password</label>
+        <input id="signupPassword" type="password" placeholder="Minimum 6 characters" required />
+        <label>Confirm Password</label>
+        <input id="signupConfirmPassword" type="password" placeholder="Re-enter password" required />
+        <button class="btn primary" type="submit">Create Account</button>
+        <p id="signupMessage" class="message"></p>
+      </form>
+      <p class="mt-16">Already have an account? <a href="./login.html">Login</a></p>
+    </section>
+  </main>
+  <script type="module" src="./js/auth.js"></script>
+</body>
+</html>
